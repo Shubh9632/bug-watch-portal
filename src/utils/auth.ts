@@ -54,27 +54,29 @@ export const isAuthenticated = (): boolean => {
   return getCurrentUser() !== null;
 };
 
-// Protected route wrapper
-export const requireAuthentication = (Component: React.ComponentType): React.ReactNode => {
+// Protected route wrapper - redirects if not authenticated
+export const requireAuth = (redirectPath: string = '/'): boolean => {
   if (!isAuthenticated()) {
     toast.error('You must be logged in to view this page');
-    return window.location.href = '/';
+    window.location.href = redirectPath;
+    return false;
   }
-  
-  return <Component />;
+  return true;
 };
 
-// Role-based access control
-export const requireRole = (Component: React.ComponentType, role: UserRole): React.ReactNode => {
+// Role-based access control - redirects if not authorized
+export const requireRole = (role: UserRole, redirectPath: string = '/dashboard'): boolean => {
   if (!isAuthenticated()) {
     toast.error('You must be logged in to view this page');
-    return window.location.href = '/';
+    window.location.href = '/';
+    return false;
   }
   
   if (!hasRole(role)) {
     toast.error('You do not have permission to access this page');
-    return window.location.href = '/dashboard';
+    window.location.href = redirectPath;
+    return false;
   }
   
-  return <Component />;
+  return true;
 };
