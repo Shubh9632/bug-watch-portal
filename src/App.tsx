@@ -1,9 +1,16 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
 import Index from "./pages/Index";
+import Dashboard from "./pages/Dashboard";
+import BugDetail from "./pages/BugDetail";
+import BugForm from "./pages/BugForm";
+import UserManagement from "./pages/UserManagement";
+import Statistics from "./pages/Statistics";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -14,9 +21,14 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <Navbar />
         <Routes>
           <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/bug/:id" element={<BugDetail />} />
+          <Route path="/report-bug" element={<BugForm />} />
+          <Route path="/users" element={<UserManagement />} />
+          <Route path="/stats" element={<Statistics />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
